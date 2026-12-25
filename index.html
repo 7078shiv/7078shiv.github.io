@@ -1,0 +1,465 @@
+<title>Shivang Shrivastava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap">
+
+<style>
+:root{
+  --ground:#F2F5F6;
+  --surface:#FFFFFF;
+  --surface-2:#E9EEF0;
+  --ink:#14191C;
+  --muted:#5A666E;
+  --faint:#8795A0;
+  --accent:#0C6B68;
+  --accent-soft:#0C6B6814;
+  --prior:#A75538;
+  --line:#D5DDE0;
+  --line-strong:#B9C5CA;
+
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --col:68ch;
+  --pad:clamp(1.25rem,4vw,3rem);
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1214;
+    --surface:#161C1F;
+    --surface-2:#1C2428;
+    --ink:#E7EDEF;
+    --muted:#8B99A1;
+    --faint:#6A777E;
+    --accent:#46BEB6;
+    --accent-soft:#46BEB61F;
+    --prior:#D9876A;
+    --line:#273034;
+    --line-strong:#38454B;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1214;
+  --surface:#161C1F;
+  --surface-2:#1C2428;
+  --ink:#E7EDEF;
+  --muted:#8B99A1;
+  --faint:#6A777E;
+  --accent:#46BEB6;
+  --accent-soft:#46BEB61F;
+  --prior:#D9876A;
+  --line:#273034;
+  --line-strong:#38454B;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16.5px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+::selection{background:var(--accent-soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---------- top rail ---------- */
+.rail{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.65rem var(--pad);
+  background:color-mix(in srgb,var(--ground) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  font-family:var(--data);
+  font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;
+}
+.rail .who{color:var(--ink);font-weight:600;text-decoration:none}
+.rail nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+.rail nav a{color:var(--muted);text-decoration:none;transition:color .15s}
+.rail nav a:hover{color:var(--accent)}
+@media(max-width:620px){.rail nav a.opt{display:none}}
+
+/* ---------- shell ---------- */
+.wrap{padding:0 var(--pad) 5rem}
+.col{max-width:var(--col)}
+.wide{max-width:1040px}
+section{padding-block:clamp(2.75rem,7vw,4.75rem);border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.022em}
+h2{font-size:clamp(1.55rem,3.4vw,2.1rem);line-height:1.15;letter-spacing:-.014em;margin-bottom:.4rem}
+h3{font-size:1.14rem;line-height:1.3;font-weight:500}
+p{margin:0 0 1rem}
+p:last-child{margin-bottom:0}
+
+.eyebrow{
+  font-family:var(--data);font-size:.68rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:.9rem;display:block;
+}
+.lede{font-size:1.1rem;color:var(--muted);max-width:60ch}
+.note{font-size:.84rem;color:var(--faint);max-width:62ch}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(3rem,9vw,6rem)}
+.hero h1{margin-bottom:1.35rem}
+.hero .role{
+  font-family:var(--data);font-size:.78rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:1.6rem;
+}
+.hero .thesis{font-size:1.22rem;line-height:1.52;max-width:56ch;margin-bottom:1.1rem}
+.hero .thesis strong{font-weight:600}
+
+.vitals{
+  display:flex;flex-wrap:wrap;gap:0 2.2rem;margin-top:2.2rem;
+  padding-top:1.4rem;border-top:1px solid var(--line);
+  font-family:var(--data);font-size:.8rem;
+}
+.vitals div{padding-block:.35rem}
+.vitals dt{color:var(--faint);font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;margin-bottom:.2rem}
+.vitals dd{margin:0;color:var(--ink);font-weight:500}
+
+/* ---------- ledger ---------- */
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+.cell{background:var(--surface);padding:1.35rem 1.3rem 1.25rem}
+.cell .k{
+  font-family:var(--data);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:.85rem;display:block;line-height:1.45;
+}
+.delta{display:flex;align-items:baseline;gap:.5rem;font-family:var(--data);flex-wrap:wrap}
+.delta .from{font-size:1.12rem;color:var(--prior);text-decoration:line-through;text-decoration-thickness:1px;opacity:.85}
+.delta .arrow{color:var(--line-strong);font-size:.95rem}
+.delta .to{font-size:1.72rem;font-weight:600;color:var(--accent);letter-spacing:-.02em}
+.scale{font-family:var(--data);font-size:1.72rem;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.scale .unit{font-size:.85rem;font-weight:400;color:var(--muted);margin-left:.35rem;letter-spacing:0}
+.cell .why{font-size:.83rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+
+/* ---------- build list ---------- */
+.builds{display:flex;flex-direction:column;gap:0;margin-top:1.8rem;border-top:1px solid var(--line)}
+.build{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;padding-block:1.6rem;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.build{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.4rem;align-items:start}}
+.build h3{margin-bottom:.3rem}
+.build .stack{font-family:var(--data);font-size:.7rem;letter-spacing:.07em;color:var(--faint);text-transform:uppercase}
+.build p{font-size:.95rem;color:var(--muted);margin:0}
+.build .hero-metric{
+  font-family:var(--data);font-size:.8rem;color:var(--accent);
+  margin-top:.6rem;padding-left:.7rem;border-left:2px solid var(--accent);
+}
+
+/* ---------- experience ---------- */
+.job{margin-top:2rem}
+.job-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.job-head h3{flex:1 1 auto;min-width:min(100%,22ch)}
+.job-head .when{font-family:var(--data);font-size:.75rem;color:var(--faint);white-space:nowrap}
+.job .org{font-family:var(--data);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:.35rem}
+ul.bullets{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.78rem}
+ul.bullets li{position:relative;padding-left:1.25rem;font-size:.95rem;color:var(--muted);line-height:1.58}
+ul.bullets li::before{content:"";position:absolute;left:0;top:.62em;width:.42rem;height:1px;background:var(--line-strong)}
+ul.bullets li b{color:var(--ink);font-weight:600}
+
+/* ---------- stack ---------- */
+.stacks{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1.5rem 2.2rem;margin-top:1.8rem}
+.stackgrp h3{font-family:var(--data);font-size:.69rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.stackgrp p{font-size:.9rem;color:var(--muted);line-height:1.62}
+
+/* ---------- facts ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem 2.2rem;margin-top:1.6rem}
+.fact .t{font-family:var(--data);font-size:.69rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin-bottom:.4rem}
+.fact .v{font-size:.98rem;line-height:1.5}
+.fact .v span{display:block;color:var(--muted);font-size:.86rem;margin-top:.15rem}
+
+/* ---------- contact ---------- */
+.contact{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.7rem}
+.contact a{
+  font-family:var(--data);font-size:.8rem;letter-spacing:.03em;text-decoration:none;
+  padding:.7rem 1.1rem;border:1px solid var(--line-strong);color:var(--ink);
+  transition:border-color .15s,color .15s,background .15s;
+}
+.contact a:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+footer{padding:2rem var(--pad) 3rem;border-top:1px solid var(--line);font-family:var(--data);font-size:.7rem;letter-spacing:.07em;color:var(--faint);text-transform:uppercase}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+
+<div class="rail">
+  <a class="who" href="#top">Shivang Shrivastava</a>
+  <nav>
+    <a href="#results">Results</a>
+    <a href="#built">Built</a>
+    <a href="#work" class="opt">Work</a>
+    <a href="#stack" class="opt">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<div class="wrap" id="top">
+
+  <section class="hero wide">
+    <div class="role">Software Development Engineer II &middot; Bengaluru, India</div>
+    <h1>I make slow data fast, and keep it correct on the way.</h1>
+    <p class="thesis">I build the reporting and analytics backend of a multi-tenant CRM platform at Kapture&nbsp;CX. Day to day that's two problems: moving <strong>4M+ events a day</strong> without losing or reordering any of them, and making queries that took 12 seconds take one.</p>
+    <p class="lede">Java and Spring Boot for the services. Kafka for the events. StarRocks when a row store runs out of road. And LLM features that shipped to real users, not demos.</p>
+
+    <dl class="vitals">
+      <div><dt>Experience</dt><dd>3 yrs 4 mos</dd></div>
+      <div><dt>Current level</dt><dd>SDE II</dd></div>
+      <div><dt>Core stack</dt><dd>Java &middot; Spring Boot &middot; Kafka</dd></div>
+      <div><dt>Based in</dt><dd>Bengaluru (IST)</dd></div>
+    </dl>
+  </section>
+
+  <section class="wide" id="results">
+    <span class="eyebrow">Measured, in production</span>
+    <h2>The numbers I moved</h2>
+    <p class="lede">Every figure here is from work that shipped and is still running. Struck-through values are where things started.</p>
+
+    <div class="ledger">
+      <div class="cell rv">
+        <span class="k">Dashboard query latency</span>
+        <div class="delta"><span class="from">12s</span><span class="arrow">&rarr;</span><span class="to">1.2s</span></div>
+        <p class="why">Moved JOIN-heavy reports off MySQL onto a columnar OLAP store behind a dynamic query builder.</p>
+      </div>
+      <div class="cell rv">
+        <span class="k">Slow reporting queries</span>
+        <div class="delta"><span class="from">8s</span><span class="arrow">&rarr;</span><span class="to">3s</span></div>
+        <p class="why">Composite and covering indexes on the paths that actually hurt.</p>
+      </div>
+      <div class="cell rv">
+        <span class="k">Time to add a report field</span>
+        <div class="delta"><span class="from">1 day</span><span class="arrow">&rarr;</span><span class="to">minutes</span></div>
+        <p class="why">An NLP-to-SQL resolver that turns a plain-language description into a new field.</p>
+      </div>
+      <div class="cell rv">
+        <span class="k">Manual data fixes per week</span>
+        <div class="delta"><span class="from">~10</span><span class="arrow">&rarr;</span><span class="to">1</span></div>
+        <p class="why">A reconciliation scheduler that finds gaps and replays them through Kafka on its own.</p>
+      </div>
+      <div class="cell rv">
+        <span class="k">Events synced daily</span>
+        <div class="scale">4M+<span class="unit">events / day</span></div>
+        <p class="why">MySQL CDC to Kafka to StarRocks, keyed by ticket so ordering holds per ticket.</p>
+      </div>
+      <div class="cell rv">
+        <span class="k">Dashboard database reads</span>
+        <div class="scale">&minus;60%<span class="unit">in production</span></div>
+        <p class="why">Redis caching with tenant-scoped, time-bucketed keys and LZ4 compression.</p>
+      </div>
+      <div class="cell rv">
+        <span class="k">Authenticated API traffic</span>
+        <div class="scale">10K+<span class="unit">requests / day</span></div>
+        <p class="why">JWT authentication and authorization built with Spring Security.</p>
+      </div>
+      <div class="cell rv">
+        <span class="k">Report generation throughput</span>
+        <div class="scale">2&times;<span class="unit">improvement</span></div>
+        <p class="why">Async processing and indexing added to the generation path.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide" id="built">
+    <span class="eyebrow">Three systems</span>
+    <h2>What I built and still run</h2>
+
+    <div class="builds">
+      <article class="build rv">
+        <div>
+          <h3>CDC to Kafka to StarRocks pipeline</h3>
+          <div class="stack">MySQL CDC &middot; Kafka &middot; StarRocks &middot; Java</div>
+        </div>
+        <div>
+          <p>Ticket data lives in MySQL. Analytics needs it in an OLAP store, live. So I built the pipeline that moves it, and I own it. Events are keyed by ticket, which keeps per-ticket ordering intact. Writes are idempotent upserts with version checks, so a duplicate or a stale event does nothing instead of corrupting a report.</p>
+          <div class="hero-metric">Syncs 4M+ events per day</div>
+        </div>
+      </article>
+
+      <article class="build rv">
+        <div>
+          <h3>StarRocks reporting engine</h3>
+          <div class="stack">Java &middot; Spring Boot &middot; StarRocks (OLAP)</div>
+        </div>
+        <div>
+          <p>Dashboards were taking 12 seconds because JOIN-heavy reports were running against a row store. I designed a dynamic query builder that generates StarRocks SQL from the platform's report templates, and moved those reports to a columnar store. Picking the right engine beat months of query tuning.</p>
+          <div class="hero-metric">Cut dashboard query latency from 12s to 1.2s</div>
+        </div>
+      </article>
+
+      <article class="build rv">
+        <div>
+          <h3>NLP-to-SQL resolver</h3>
+          <div class="stack">Python &middot; OpenAI API &middot; GCP Cloud Functions</div>
+        </div>
+        <div>
+          <p>Adding one field to a report was a full day of engineering time, so requests queued behind the team. This is a serverless function that reads a plain-language description and generates schema-aware SQL for the new field. The point was never the model. It was that people stopped filing tickets.</p>
+          <div class="hero-metric">Reduced report-field addition from one day to a few minutes</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wide" id="work">
+    <span class="eyebrow">Experience</span>
+    <h2>Kapture CX</h2>
+    <p class="lede">Adjetter Media Network Private Limited &middot; Bengaluru, India &middot; Sep 2023 to now</p>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Software Development Engineer II</h3>
+        <span class="when">Jul 2024 &ndash; Present</span>
+      </div>
+      <div class="org">Promoted from SDE-I in Oct 2025</div>
+      <ul class="bullets">
+        <li><b>Built and own the MySQL CDC to Kafka to StarRocks pipeline</b> syncing 4M+ events/day. Events are keyed by ticket to keep per-ticket ordering, and idempotent upserts with version checks make duplicate or stale events harmless.</li>
+        <li><b>Designed a dynamic StarRocks query builder and reporting engine</b> in Java and Spring Boot, cutting dashboard query latency from 12s to 1.2s by moving JOIN-heavy reports from MySQL to a columnar OLAP store.</li>
+        <li><b>Implemented a reconciliation scheduler</b> using Java ExecutorService that compares source data with the analytics store in batches and replays missing or corrupted records through Kafka, cutting manual data fixes from about 10 a week to 1.</li>
+        <li><b>Designed Redis caching with Redisson</b> for analytics aggregates using tenant-scoped, time-bucketed keys and LZ4 compression, reducing dashboard database reads by about 60% in production.</li>
+        <li><b>Built an NLP-to-SQL resolver</b> in Python on the OpenAI API, running as a serverless Cloud Function that adds report fields from a natural-language description.</li>
+        <li><b>Migrated monolithic report APIs to Spring Boot microservices</b> with caching, batch processing and multithreading, reducing report generation time.</li>
+        <li><b>Optimized slow MySQL reporting queries</b> with composite and covering indexes, cutting response time from 8s to 3s.</li>
+        <li><b>Deployed Spring Boot microservices on AWS</b>, provisioning EC2 instances and RDS (MySQL) databases.</li>
+        <li><b>Migrating report storage from GCS to AWS S3</b>, using S3 multipart upload to send each report batch as a part and complete them into a single object.</li>
+        <li><b>Built real-time analytics dashboards</b> with React.js and WebSocket, streaming live updates at sub-second latency.</li>
+        <li><b>Built and maintain Jenkins CI/CD pipelines</b>, and deploy and debug services on Kubernetes using pod logs and Grafana.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Software Developer Trainee</h3>
+        <span class="when">Sep 2023 &ndash; Jun 2024</span>
+      </div>
+      <ul class="bullets">
+        <li><b>Built JWT authentication and authorization APIs</b> with Spring Security, serving 10K+ daily API requests.</li>
+        <li><b>Added asynchronous processing and indexing</b> to report generation, improving throughput 2x.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wide">
+    <span class="eyebrow">Side projects</span>
+    <h2>Things I built because they bothered me</h2>
+
+    <div class="builds">
+      <article class="build rv">
+        <div>
+          <h3>Prompt-Based Database Alerting System</h3>
+          <div class="stack">Node.js &middot; React &middot; OpenAI API</div>
+        </div>
+        <div>
+          <p>Users write a database alert in plain English. A prompt pulls out the table, the condition, the interval and the notification channel, then hands back a config the user confirms before anything runs. When an alert fires, the failing rows and the related GitHub code go to the model, which returns a root cause, a severity and fix steps.</p>
+          <p style="margin-top:.7rem">That confirm step is the whole design. An LLM writing production alerts unsupervised would never have shipped.</p>
+          <div class="hero-metric">Top 3, Kapture CX Hackathon 2026</div>
+        </div>
+      </article>
+
+      <article class="build rv">
+        <div>
+          <h3>Ticket Lifecycle Analytics Pipeline</h3>
+          <div class="stack">Java &middot; Kafka &middot; StarRocks</div>
+        </div>
+        <div>
+          <p>Processes the ticket lifecycle for multiple clients on a multi-tenant CRM, created, assigned, resolved, reopened by the customer, by consuming task-history events through Kafka. The hard part is the input: raw task-history messages are inconsistent, and they have to come out the other side as a structured record of who created, was assigned and resolved each ticket, clean enough to power client reports.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wide" id="stack">
+    <span class="eyebrow">Stack</span>
+    <h2>What I work with</h2>
+    <div class="stacks">
+      <div class="stackgrp">
+        <h3>Languages &amp; core Java</h3>
+        <p>Java 8/17/21, SQL, JavaScript, HTML, CSS, Collections, Streams, Multithreading, ExecutorService</p>
+      </div>
+      <div class="stackgrp">
+        <h3>Frameworks &amp; distributed systems</h3>
+        <p>Spring Boot 3.x, Spring Security, Spring Data JPA, API Gateway, Eureka, Hibernate, React.js, Apache Kafka, Redis (Redisson), Microservices, REST APIs, Idempotency, gRPC, WebSocket, Event-Driven Architecture</p>
+      </div>
+      <div class="stackgrp">
+        <h3>Databases</h3>
+        <p>MySQL, PostgreSQL, ClickHouse, StarRocks (OLAP), Schema Design, Indexing, Query Optimization</p>
+      </div>
+      <div class="stackgrp">
+        <h3>Generative AI</h3>
+        <p>Spring AI, Claude, OpenAI API, AI Agents, Tool Calling, Prompt Engineering, Schema-Aware SQL Generation</p>
+      </div>
+      <div class="stackgrp">
+        <h3>Cloud &amp; DevOps</h3>
+        <p>AWS (EC2, RDS, S3), GCP (Cloud Storage, Cloud Functions), Docker, Kubernetes, Jenkins, CI/CD, Grafana</p>
+      </div>
+      <div class="stackgrp">
+        <h3>Practices</h3>
+        <p>JUnit, Mockito, Postman, Git, Code Reviews, SOLID, Design Patterns, System Design, Agile/Scrum</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide">
+    <span class="eyebrow">Background</span>
+    <h2>Education and recognition</h2>
+    <div class="facts">
+      <div class="fact">
+        <div class="t">Degree</div>
+        <div class="v">B.Tech, Computer Science and Engineering<span>GLA University, 2020&ndash;2024 &middot; CGPA 8.81/10</span></div>
+      </div>
+      <div class="fact">
+        <div class="t">Hackathons</div>
+        <div class="v">Top 3 in two Kapture CX hackathons<span>2025 and 2026</span></div>
+      </div>
+      <div class="fact">
+        <div class="t">Problem solving</div>
+        <div class="v">1000+ DSA problems solved<span>LeetCode</span></div>
+      </div>
+      <div class="fact">
+        <div class="t">Certification</div>
+        <div class="v">Google PromptWars certified<span>Google</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide" id="contact">
+    <span class="eyebrow">Get in touch</span>
+    <h2>Open to backend and platform roles</h2>
+    <p class="lede">Java, Spring Boot, Kafka, distributed systems and applied AI. Based in Bengaluru, open across India and to remote roles.</p>
+    <div class="contact">
+      <a href="mailto:shivangshrivastava6260@gmail.com">shivangshrivastava6260@gmail.com</a>
+      <a href="https://www.linkedin.com/in/shivang-shrivastava-1b3755237" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="note" style="margin-top:1.6rem">Every number on this page comes from systems that shipped and are running in production at Kapture CX.</p>
+  </section>
+
+</div>
+
+<footer>Shivang Shrivastava &middot; Backend Engineer &middot; Bengaluru, India</footer>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en, i){
+      if (en.isIntersecting) {
+        var el = en.target;
+        setTimeout(function(){ el.classList.add('in'); }, Math.min(i * 55, 220));
+        io.unobserve(el);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
